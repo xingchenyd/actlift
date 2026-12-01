@@ -1,0 +1,29 @@
+{
+  "name": "review-queue",
+  "entry": "src/main.tsx",
+  "root": "[data-feature]",
+  "targeting": "position",
+  "callbacks": ["onOrder"],
+  "persist": {"onOrder":"review-order"},
+  "restore": {"initialOrder":"review-order"},
+  "observations": [
+    {"name":"titles","selector":".card-title","read":"texts"},
+    {"name":"rows","selector":"li","read":"count"}
+  ],
+  "variants": [
+    {
+      "name":"editorial",
+      "props":{"cards":[{"id":"a","title":"Layout"},{"id":"b","title":"Copy"},{"id":"c","title":"Proof"}]},
+      "expect":{"titles":["Copy","Layout","Proof"],"rows":3},
+      "expectStorage":{"review-order":["b","a","c"]},
+      "expectEvents":[{"name":"onOrder","args":[["b","a","c"]]},{"name":"onOrder","args":[["a","b","c"]]},{"name":"onOrder","args":[["b","a","c"]]}]
+    },
+    {
+      "name":"new-host",
+      "props":{"cards":[{"id":"qa-7","title":"字幕"},{"id":"ux-2","title":"色彩"}]},
+      "expect":{"titles":["色彩","字幕"],"rows":2},
+      "expectStorage":{"review-order":["ux-2","qa-7"]},
+      "expectEvents":[{"name":"onOrder","args":[["ux-2","qa-7"]]},{"name":"onOrder","args":[["qa-7","ux-2"]]},{"name":"onOrder","args":[["ux-2","qa-7"]]}]
+    }
+  ]
+}

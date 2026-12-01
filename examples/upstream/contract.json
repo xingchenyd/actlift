@@ -1,0 +1,23 @@
+{
+  "name": "hex-color-input",
+  "entry": "src/main.tsx",
+  "root": "[data-feature]",
+  "capsuleRoot": "[data-actlift-host]",
+  "boundary": { "file": "src/components/HexColorInput.tsx", "exportName": "HexColorInput" },
+  "callbacks": ["onChange"],
+  "observations": [{ "name": "display", "selector": "input", "read": "value" }],
+  "variants": [
+    {
+      "name": "rgb",
+      "props": { "color": "#112233", "prefixed": false, "alpha": false, "aria-label": "Color" },
+      "expect": { "display": "a1b2c3" },
+      "expectEvents": [{ "name": "onChange", "args": ["#a1b2c3"] }]
+    },
+    {
+      "name": "rgba",
+      "props": { "color": "#12345678", "prefixed": true, "alpha": true, "aria-label": "Color" },
+      "expect": { "display": "#a1b2c3d4" },
+      "expectEvents": [{ "name": "onChange", "args": ["#a1b2c3d4"] }]
+    }
+  ]
+}

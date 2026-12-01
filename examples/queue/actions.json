@@ -1,0 +1,6 @@
+[
+  {"type":"drag","selector":"li:nth-child(1)","to":"li:nth-child(2)"},
+  {"type":"click","selector":".undo"},
+  {"type":"click","selector":"li:first-child .move"},
+  {"type":"reload"}
+]

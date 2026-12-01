@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "boundary": {
+    "file": "src/QueueBoard.tsx",
+    "exportName": "default",
+    "method": "observed",
+    "candidates": [
+      {
+        "file": "src/QueueBoard.tsx",
+        "exportName": "default",
+        "score": 48,
+        "ambiguous": false,
+        "unresolvedExports": []
+      },
+      {
+        "file": "src/MoveButton.tsx",
+        "exportName": "default",
+        "score": 10,
+        "ambiguous": false,
+        "unresolvedExports": []
+      }
+    ]
+  },
+  "dependencies": {
+    "react": "19.2.8"
+  },
+  "files": [
+    {
+      "path": "src/MoveButton.tsx",
+      "sha256": "c820f4315b5a90887e2c99af2a34f36c4c22519c1c916a6db21af97553f21891"
+    },
+    {
+      "path": "src/order.ts",
+      "sha256": "2747b1bc04ca357ab455324ab6935a930ee5bab64931e823171a6248386b7913"
+    },
+    {
+      "path": "src/queue.css",
+      "sha256": "7490534ef1bfec2ec2736b79974a0485912694e15ddc389bb81e06594577ead8"
+    },
+    {
+      "path": "src/QueueBoard.tsx",
+      "sha256": "fc0244f2a8e675a8fe52517268871d1342cb07f24769c9aa821f8bc014904f83"
+    }
+  ],
+  "licenses": [
+    {
+      "path": "LICENSE",
+      "sha256": "89807d09b5ca59a97aaf354e4d8ea9a22911fbb684e9886f9c62c9c68abdd0f6"
+    },
+    {
+      "path": "NOTICE",
+      "sha256": "665b55ee02c16c5c5e46ac36f0b51d5c689693c7e2c4ea0a6ec96bfa6d86f1ef"
+    }
+  ],
+  "warnings": [],
+  "contract": {
+    "callbacks": [
+      "onOrder"
+    ],
+    "persist": {
+      "onOrder": "review-order"
+    },
+    "restore": {
+      "initialOrder": "review-order"
+    }
+  },
+  "sourcePackage": "actlift-queue-donor",
+  "sourceVersion": "0.1.0"
+}

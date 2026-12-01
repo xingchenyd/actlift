@@ -1,0 +1,1368 @@
+{
+  "format": 1,
+  "passed": false,
+  "scope": "observed-behavior-contracts",
+  "isolatedBuild": true,
+  "donorStoppedDuringCapsule": true,
+  "independentInputs": 2,
+  "distinctDonorOutcomes": 2,
+  "sourceDrift": [
+    {
+      "side": "capsule",
+      "file": "src/QueueBoard.tsx"
+    }
+  ],
+  "warnings": [],
+  "cases": [
+    {
+      "name": "editorial",
+      "passed": false,
+      "differences": [
+        {
+          "field": "events",
+          "expected": [
+            {
+              "name": "onOrder",
+              "args": [
+                [
+                  "b",
+                  "a",
+                  "c"
+                ]
+              ]
+            },
+            {
+              "name": "onOrder",
+              "args": [
+                [
+                  "a",
+                  "b",
+                  "c"
+                ]
+              ]
+            },
+            {
+              "name": "onOrder",
+              "args": [
+                [
+                  "b",
+                  "a",
+                  "c"
+                ]
+              ]
+            }
+          ],
+          "actual": [
+            {
+              "name": "onOrder",
+              "args": [
+                [
+                  "b",
+                  "a",
+                  "c"
+                ]
+              ]
+            },
+            {
+              "name": "onOrder",
+              "args": [
+                []
+              ]
+            },
+            {
+              "name": "onOrder",
+              "args": [
+                [
+                  "b",
+                  "a",
+                  "c"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "field": "step.2.events",
+          "expected": [
+            {
+              "name": "onOrder",
+              "args": [
+                [
+                  "b",
+                  "a",
+                  "c"
+                ]
+              ]
+            },
+            {
+              "name": "onOrder",
+              "args": [
+                [
+                  "a",
+                  "b",
+                  "c"
+                ]
+              ]
+            }
+          ],
+          "actual": [
+            {
+              "name": "onOrder",
+              "args": [
+                [
+                  "b",
+                  "a",
+                  "c"
+                ]
+              ]
+            },
+            {
+              "name": "onOrder",
+              "args": [
+                []
+              ]
+            }
+          ]
+        },
+        {
+          "field": "step.2.storage",
+          "expected": {
+            "review-order": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          "actual": {
+            "review-order": []
+          }
+        },
+        {
+          "field": "step.3.events",
+          "expected": [
+            {
+              "name": "onOrder",
+              "args": [
+                [
+                  "b",
+                  "a",
+                  "c"
+                ]
+              ]
+            },
+            {
+              "name": "onOrder",
+              "args": [
+                [
+                  "a",
+                  "b",
+                  "c"
+                ]
+              ]
+            },
+            {
+              "name": "onOrder",
+              "args": [
+                [
+                  "b",
+                  "a",
+                  "c"
+                ]
+              ]
+            }
+          ],
+          "actual": [
+            {
+              "name": "onOrder",
+              "args": [
+                [
+                  "b",
+                  "a",
+                  "c"
+                ]
+              ]
+            },
+            {
+              "name": "onOrder",
+              "args": [
+                []
+              ]
+            },
+            {
+              "name": "onOrder",
+              "args": [
+                [
+                  "b",
+                  "a",
+                  "c"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "field": "step.4.events",
+          "expected": [
+            {
+              "name": "onOrder",
+              "args": [
+                [
+                  "b",
+                  "a",
+                  "c"
+                ]
+              ]
+            },
+            {
+              "name": "onOrder",
+              "args": [
+                [
+                  "a",
+                  "b",
+                  "c"
+                ]
+              ]
+            },
+            {
+              "name": "onOrder",
+              "args": [
+                [
+                  "b",
+                  "a",
+                  "c"
+                ]
+              ]
+            }
+          ],
+          "actual": [
+            {
+              "name": "onOrder",
+              "args": [
+                [
+                  "b",
+                  "a",
+                  "c"
+                ]
+              ]
+            },
+            {
+              "name": "onOrder",
+              "args": [
+                []
+              ]
+            },
+            {
+              "name": "onOrder",
+              "args": [
+                [
+                  "b",
+                  "a",
+                  "c"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "donor": {
+        "before": {
+          "titles": [
+            "Layout",
+            "Copy",
+            "Proof"
+          ],
+          "rows": 3
+        },
+        "after": {
+          "titles": [
+            "Copy",
+            "Layout",
+            "Proof"
+          ],
+          "rows": 3
+        },
+        "beforeEvents": [],
+        "events": [
+          {
+            "name": "onOrder",
+            "args": [
+              [
+                "b",
+                "a",
+                "c"
+              ]
+            ]
+          },
+          {
+            "name": "onOrder",
+            "args": [
+              [
+                "a",
+                "b",
+                "c"
+              ]
+            ]
+          },
+          {
+            "name": "onOrder",
+            "args": [
+              [
+                "b",
+                "a",
+                "c"
+              ]
+            ]
+          }
+        ],
+        "beforeStorage": {
+          "review-order": null
+        },
+        "storage": {
+          "review-order": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "steps": [
+          {
+            "step": 1,
+            "type": "drag",
+            "state": {
+              "titles": [
+                "Copy",
+                "Layout",
+                "Proof"
+              ],
+              "rows": 3
+            },
+            "events": [
+              {
+                "name": "onOrder",
+                "args": [
+                  [
+                    "b",
+                    "a",
+                    "c"
+                  ]
+                ]
+              }
+            ],
+            "storage": {
+              "review-order": [
+                "b",
+                "a",
+                "c"
+              ]
+            }
+          },
+          {
+            "step": 2,
+            "type": "click",
+            "state": {
+              "titles": [
+                "Layout",
+                "Copy",
+                "Proof"
+              ],
+              "rows": 3
+            },
+            "events": [
+              {
+                "name": "onOrder",
+                "args": [
+                  [
+                    "b",
+                    "a",
+                    "c"
+                  ]
+                ]
+              },
+              {
+                "name": "onOrder",
+                "args": [
+                  [
+                    "a",
+                    "b",
+                    "c"
+                  ]
+                ]
+              }
+            ],
+            "storage": {
+              "review-order": [
+                "a",
+                "b",
+                "c"
+              ]
+            }
+          },
+          {
+            "step": 3,
+            "type": "click",
+            "state": {
+              "titles": [
+                "Copy",
+                "Layout",
+                "Proof"
+              ],
+              "rows": 3
+            },
+            "events": [
+              {
+                "name": "onOrder",
+                "args": [
+                  [
+                    "b",
+                    "a",
+                    "c"
+                  ]
+                ]
+              },
+              {
+                "name": "onOrder",
+                "args": [
+                  [
+                    "a",
+                    "b",
+                    "c"
+                  ]
+                ]
+              },
+              {
+                "name": "onOrder",
+                "args": [
+                  [
+                    "b",
+                    "a",
+                    "c"
+                  ]
+                ]
+              }
+            ],
+            "storage": {
+              "review-order": [
+                "b",
+                "a",
+                "c"
+              ]
+            }
+          },
+          {
+            "step": 4,
+            "type": "reload",
+            "state": {
+              "titles": [
+                "Copy",
+                "Layout",
+                "Proof"
+              ],
+              "rows": 3
+            },
+            "events": [
+              {
+                "name": "onOrder",
+                "args": [
+                  [
+                    "b",
+                    "a",
+                    "c"
+                  ]
+                ]
+              },
+              {
+                "name": "onOrder",
+                "args": [
+                  [
+                    "a",
+                    "b",
+                    "c"
+                  ]
+                ]
+              },
+              {
+                "name": "onOrder",
+                "args": [
+                  [
+                    "b",
+                    "a",
+                    "c"
+                  ]
+                ]
+              }
+            ],
+            "storage": {
+              "review-order": [
+                "b",
+                "a",
+                "c"
+              ]
+            }
+          }
+        ]
+      },
+      "capsule": {
+        "before": {
+          "titles": [
+            "Layout",
+            "Copy",
+            "Proof"
+          ],
+          "rows": 3
+        },
+        "after": {
+          "titles": [
+            "Copy",
+            "Layout",
+            "Proof"
+          ],
+          "rows": 3
+        },
+        "beforeEvents": [],
+        "events": [
+          {
+            "name": "onOrder",
+            "args": [
+              [
+                "b",
+                "a",
+                "c"
+              ]
+            ]
+          },
+          {
+            "name": "onOrder",
+            "args": [
+              []
+            ]
+          },
+          {
+            "name": "onOrder",
+            "args": [
+              [
+                "b",
+                "a",
+                "c"
+              ]
+            ]
+          }
+        ],
+        "beforeStorage": {
+          "review-order": null
+        },
+        "storage": {
+          "review-order": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        "steps": [
+          {
+            "step": 1,
+            "type": "drag",
+            "state": {
+              "titles": [
+                "Copy",
+                "Layout",
+                "Proof"
+              ],
+              "rows": 3
+            },
+            "events": [
+              {
+                "name": "onOrder",
+                "args": [
+                  [
+                    "b",
+                    "a",
+                    "c"
+                  ]
+                ]
+              }
+            ],
+            "storage": {
+              "review-order": [
+                "b",
+                "a",
+                "c"
+              ]
+            }
+          },
+          {
+            "step": 2,
+            "type": "click",
+            "state": {
+              "titles": [
+                "Layout",
+                "Copy",
+                "Proof"
+              ],
+              "rows": 3
+            },
+            "events": [
+              {
+                "name": "onOrder",
+                "args": [
+                  [
+                    "b",
+                    "a",
+                    "c"
+                  ]
+                ]
+              },
+              {
+                "name": "onOrder",
+                "args": [
+                  []
+                ]
+              }
+            ],
+            "storage": {
+              "review-order": []
+            }
+          },
+          {
+            "step": 3,
+            "type": "click",
+            "state": {
+              "titles": [
+                "Copy",
+                "Layout",
+                "Proof"
+              ],
+              "rows": 3
+            },
+            "events": [
+              {
+                "name": "onOrder",
+                "args": [
+                  [
+                    "b",
+                    "a",
+                    "c"
+                  ]
+                ]
+              },
+              {
+                "name": "onOrder",
+                "args": [
+                  []
+                ]
+              },
+              {
+                "name": "onOrder",
+                "args": [
+                  [
+                    "b",
+                    "a",
+                    "c"
+                  ]
+                ]
+              }
+            ],
+            "storage": {
+              "review-order": [
+                "b",
+                "a",
+                "c"
+              ]
+            }
+          },
+          {
+            "step": 4,
+            "type": "reload",
+            "state": {
+              "titles": [
+                "Copy",
+                "Layout",
+                "Proof"
+              ],
+              "rows": 3
+            },
+            "events": [
+              {
+                "name": "onOrder",
+                "args": [
+                  [
+                    "b",
+                    "a",
+                    "c"
+                  ]
+                ]
+              },
+              {
+                "name": "onOrder",
+                "args": [
+                  []
+                ]
+              },
+              {
+                "name": "onOrder",
+                "args": [
+                  [
+                    "b",
+                    "a",
+                    "c"
+                  ]
+                ]
+              }
+            ],
+            "storage": {
+              "review-order": [
+                "b",
+                "a",
+                "c"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "new-host",
+      "passed": false,
+      "differences": [
+        {
+          "field": "events",
+          "expected": [
+            {
+              "name": "onOrder",
+              "args": [
+                [
+                  "ux-2",
+                  "qa-7"
+                ]
+              ]
+            },
+            {
+              "name": "onOrder",
+              "args": [
+                [
+                  "qa-7",
+                  "ux-2"
+                ]
+              ]
+            },
+            {
+              "name": "onOrder",
+              "args": [
+                [
+                  "ux-2",
+                  "qa-7"
+                ]
+              ]
+            }
+          ],
+          "actual": [
+            {
+              "name": "onOrder",
+              "args": [
+                [
+                  "ux-2",
+                  "qa-7"
+                ]
+              ]
+            },
+            {
+              "name": "onOrder",
+              "args": [
+                []
+              ]
+            },
+            {
+              "name": "onOrder",
+              "args": [
+                [
+                  "ux-2",
+                  "qa-7"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "field": "step.2.events",
+          "expected": [
+            {
+              "name": "onOrder",
+              "args": [
+                [
+                  "ux-2",
+                  "qa-7"
+                ]
+              ]
+            },
+            {
+              "name": "onOrder",
+              "args": [
+                [
+                  "qa-7",
+                  "ux-2"
+                ]
+              ]
+            }
+          ],
+          "actual": [
+            {
+              "name": "onOrder",
+              "args": [
+                [
+                  "ux-2",
+                  "qa-7"
+                ]
+              ]
+            },
+            {
+              "name": "onOrder",
+              "args": [
+                []
+              ]
+            }
+          ]
+        },
+        {
+          "field": "step.2.storage",
+          "expected": {
+            "review-order": [
+              "qa-7",
+              "ux-2"
+            ]
+          },
+          "actual": {
+            "review-order": []
+          }
+        },
+        {
+          "field": "step.3.events",
+          "expected": [
+            {
+              "name": "onOrder",
+              "args": [
+                [
+                  "ux-2",
+                  "qa-7"
+                ]
+              ]
+            },
+            {
+              "name": "onOrder",
+              "args": [
+                [
+                  "qa-7",
+                  "ux-2"
+                ]
+              ]
+            },
+            {
+              "name": "onOrder",
+              "args": [
+                [
+                  "ux-2",
+                  "qa-7"
+                ]
+              ]
+            }
+          ],
+          "actual": [
+            {
+              "name": "onOrder",
+              "args": [
+                [
+                  "ux-2",
+                  "qa-7"
+                ]
+              ]
+            },
+            {
+              "name": "onOrder",
+              "args": [
+                []
+              ]
+            },
+            {
+              "name": "onOrder",
+              "args": [
+                [
+                  "ux-2",
+                  "qa-7"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "field": "step.4.events",
+          "expected": [
+            {
+              "name": "onOrder",
+              "args": [
+                [
+                  "ux-2",
+                  "qa-7"
+                ]
+              ]
+            },
+            {
+              "name": "onOrder",
+              "args": [
+                [
+                  "qa-7",
+                  "ux-2"
+                ]
+              ]
+            },
+            {
+              "name": "onOrder",
+              "args": [
+                [
+                  "ux-2",
+                  "qa-7"
+                ]
+              ]
+            }
+          ],
+          "actual": [
+            {
+              "name": "onOrder",
+              "args": [
+                [
+                  "ux-2",
+                  "qa-7"
+                ]
+              ]
+            },
+            {
+              "name": "onOrder",
+              "args": [
+                []
+              ]
+            },
+            {
+              "name": "onOrder",
+              "args": [
+                [
+                  "ux-2",
+                  "qa-7"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "donor": {
+        "before": {
+          "titles": [
+            "字幕",
+            "色彩"
+          ],
+          "rows": 2
+        },
+        "after": {
+          "titles": [
+            "色彩",
+            "字幕"
+          ],
+          "rows": 2
+        },
+        "beforeEvents": [],
+        "events": [
+          {
+            "name": "onOrder",
+            "args": [
+              [
+                "ux-2",
+                "qa-7"
+              ]
+            ]
+          },
+          {
+            "name": "onOrder",
+            "args": [
+              [
+                "qa-7",
+                "ux-2"
+              ]
+            ]
+          },
+          {
+            "name": "onOrder",
+            "args": [
+              [
+                "ux-2",
+                "qa-7"
+              ]
+            ]
+          }
+        ],
+        "beforeStorage": {
+          "review-order": null
+        },
+        "storage": {
+          "review-order": [
+            "ux-2",
+            "qa-7"
+          ]
+        },
+        "steps": [
+          {
+            "step": 1,
+            "type": "drag",
+            "state": {
+              "titles": [
+                "色彩",
+                "字幕"
+              ],
+              "rows": 2
+            },
+            "events": [
+              {
+                "name": "onOrder",
+                "args": [
+                  [
+                    "ux-2",
+                    "qa-7"
+                  ]
+                ]
+              }
+            ],
+            "storage": {
+              "review-order": [
+                "ux-2",
+                "qa-7"
+              ]
+            }
+          },
+          {
+            "step": 2,
+            "type": "click",
+            "state": {
+              "titles": [
+                "字幕",
+                "色彩"
+              ],
+              "rows": 2
+            },
+            "events": [
+              {
+                "name": "onOrder",
+                "args": [
+                  [
+                    "ux-2",
+                    "qa-7"
+                  ]
+                ]
+              },
+              {
+                "name": "onOrder",
+                "args": [
+                  [
+                    "qa-7",
+                    "ux-2"
+                  ]
+                ]
+              }
+            ],
+            "storage": {
+              "review-order": [
+                "qa-7",
+                "ux-2"
+              ]
+            }
+          },
+          {
+            "step": 3,
+            "type": "click",
+            "state": {
+              "titles": [
+                "色彩",
+                "字幕"
+              ],
+              "rows": 2
+            },
+            "events": [
+              {
+                "name": "onOrder",
+                "args": [
+                  [
+                    "ux-2",
+                    "qa-7"
+                  ]
+                ]
+              },
+              {
+                "name": "onOrder",
+                "args": [
+                  [
+                    "qa-7",
+                    "ux-2"
+                  ]
+                ]
+              },
+              {
+                "name": "onOrder",
+                "args": [
+                  [
+                    "ux-2",
+                    "qa-7"
+                  ]
+                ]
+              }
+            ],
+            "storage": {
+              "review-order": [
+                "ux-2",
+                "qa-7"
+              ]
+            }
+          },
+          {
+            "step": 4,
+            "type": "reload",
+            "state": {
+              "titles": [
+                "色彩",
+                "字幕"
+              ],
+              "rows": 2
+            },
+            "events": [
+              {
+                "name": "onOrder",
+                "args": [
+                  [
+                    "ux-2",
+                    "qa-7"
+                  ]
+                ]
+              },
+              {
+                "name": "onOrder",
+                "args": [
+                  [
+                    "qa-7",
+                    "ux-2"
+                  ]
+                ]
+              },
+              {
+                "name": "onOrder",
+                "args": [
+                  [
+                    "ux-2",
+                    "qa-7"
+                  ]
+                ]
+              }
+            ],
+            "storage": {
+              "review-order": [
+                "ux-2",
+                "qa-7"
+              ]
+            }
+          }
+        ]
+      },
+      "capsule": {
+        "before": {
+          "titles": [
+            "字幕",
+            "色彩"
+          ],
+          "rows": 2
+        },
+        "after": {
+          "titles": [
+            "色彩",
+            "字幕"
+          ],
+          "rows": 2
+        },
+        "beforeEvents": [],
+        "events": [
+          {
+            "name": "onOrder",
+            "args": [
+              [
+                "ux-2",
+                "qa-7"
+              ]
+            ]
+          },
+          {
+            "name": "onOrder",
+            "args": [
+              []
+            ]
+          },
+          {
+            "name": "onOrder",
+            "args": [
+              [
+                "ux-2",
+                "qa-7"
+              ]
+            ]
+          }
+        ],
+        "beforeStorage": {
+          "review-order": null
+        },
+        "storage": {
+          "review-order": [
+            "ux-2",
+            "qa-7"
+          ]
+        },
+        "steps": [
+          {
+            "step": 1,
+            "type": "drag",
+            "state": {
+              "titles": [
+                "色彩",
+                "字幕"
+              ],
+              "rows": 2
+            },
+            "events": [
+              {
+                "name": "onOrder",
+                "args": [
+                  [
+                    "ux-2",
+                    "qa-7"
+                  ]
+                ]
+              }
+            ],
+            "storage": {
+              "review-order": [
+                "ux-2",
+                "qa-7"
+              ]
+            }
+          },
+          {
+            "step": 2,
+            "type": "click",
+            "state": {
+              "titles": [
+                "字幕",
+                "色彩"
+              ],
+              "rows": 2
+            },
+            "events": [
+              {
+                "name": "onOrder",
+                "args": [
+                  [
+                    "ux-2",
+                    "qa-7"
+                  ]
+                ]
+              },
+              {
+                "name": "onOrder",
+                "args": [
+                  []
+                ]
+              }
+            ],
+            "storage": {
+              "review-order": []
+            }
+          },
+          {
+            "step": 3,
+            "type": "click",
+            "state": {
+              "titles": [
+                "色彩",
+                "字幕"
+              ],
+              "rows": 2
+            },
+            "events": [
+              {
+                "name": "onOrder",
+                "args": [
+                  [
+                    "ux-2",
+                    "qa-7"
+                  ]
+                ]
+              },
+              {
+                "name": "onOrder",
+                "args": [
+                  []
+                ]
+              },
+              {
+                "name": "onOrder",
+                "args": [
+                  [
+                    "ux-2",
+                    "qa-7"
+                  ]
+                ]
+              }
+            ],
+            "storage": {
+              "review-order": [
+                "ux-2",
+                "qa-7"
+              ]
+            }
+          },
+          {
+            "step": 4,
+            "type": "reload",
+            "state": {
+              "titles": [
+                "色彩",
+                "字幕"
+              ],
+              "rows": 2
+            },
+            "events": [
+              {
+                "name": "onOrder",
+                "args": [
+                  [
+                    "ux-2",
+                    "qa-7"
+                  ]
+                ]
+              },
+              {
+                "name": "onOrder",
+                "args": [
+                  []
+                ]
+              },
+              {
+                "name": "onOrder",
+                "args": [
+                  [
+                    "ux-2",
+                    "qa-7"
+                  ]
+                ]
+              }
+            ],
+            "storage": {
+              "review-order": [
+                "ux-2",
+                "qa-7"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

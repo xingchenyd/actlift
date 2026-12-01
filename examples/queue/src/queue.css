@@ -1,0 +1,7 @@
+.queue-board { font: 16px/1.5 system-ui, sans-serif; max-width: 34rem; margin: 8vh auto; padding: 1.75rem; color: #16232d; background: #f5f6f2; border: 1px solid #c7d2cb; border-radius: 12px; }
+.queue-board header, .queue-board li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.queue-board h1 { margin: 0; font-size: 1.6rem; }
+.queue-board ol { margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.queue-board li { border-top: 1px solid #c7d2cb; padding: .7rem .2rem; cursor: grab; }
+.queue-board button { border: 1px solid #9fb4ac; border-radius: 5px; background: white; color: #164537; padding: .25rem .7rem; font: inherit; }
+.queue-board button:disabled { opacity: .48; }

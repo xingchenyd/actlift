@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { cp, mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+
+// Exercise the tarball as an npm user would, outside the repository and its node_modules.
+const archive = process.argv[2];
+if (!archive) throw new Error('Usage: node scripts/check-release.mjs artifacts/release/actlift-VERSION.tgz');
+const root = await mkdtemp(path.join(tmpdir(),'actlift-install-'));
+const consumer = path.join(root,'consumer');
+await mkdir(consumer);
+await writeFile(path.join(consumer,'package.json'),'{"name":"install-test","private":true}\n');
+const args = ['install','--prefer-offline','--no-audit','--no-fund',path.resolve(archive)];
+if (process.env.npm_execpath) execFileSync(process.execPath,[process.env.npm_execpath,...args],{cwd:consumer,stdio:'inherit'});
+else if (process.platform==='win32') execFileSync('cmd.exe',['/d','/c','npm.cmd',...args],{cwd:consumer,stdio:'inherit'});
+else execFileSync('npm',args,{cwd:consumer,stdio:'inherit'});
+const pkg = path.join(consumer,'node_modules','actlift');
+const meta = JSON.parse(await readFile(path.join(pkg,'package.json'),'utf8'));
+const cmd = path.join(pkg,meta.bin.actlift);
+const help = execFileSync(process.execPath,[cmd,'--help'],{cwd:consumer,encoding:'utf8'});
+assert.ok(help.includes('actlift extract'));
+const donor = path.join(consumer,'my-queue');
+await cp(path.join(pkg,'examples/queue'),donor,{recursive:true});
+const config = path.join(donor,'actlift.json');
+const actions = path.join(donor,'actions.json');
+const trace = path.join(root,'trace.json');
+const capsule = path.join(root,'capsule');
+const cli = (...params) => execFileSync(process.execPath,[cmd,...params],{cwd:consumer,stdio:'inherit'});
+cli('record',config,'--actions',actions,'--out',trace);
+cli('extract',config,'--trace',trace,'--out',capsule);
+const manifest = JSON.parse(await readFile(path.join(capsule,'actlift.manifest.json'),'utf8'));
+assert.equal(manifest.boundary.file,'src/QueueBoard.tsx');
+assert.equal(manifest.files.length,4);
+assert.ok(manifest.licenses.some(f=>f.path==='LICENSE'));
+console.log('Release CLI installed and extracted a real interaction in '+root);

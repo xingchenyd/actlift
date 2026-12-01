@@ -1,0 +1,25 @@
+name: Report a behavior mismatch
+description: Share a minimal React interaction that ActLift records, extracts or compares incorrectly.
+title: "[Behavior] "
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Include ActLift, Node, browser and operating system versions.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Which CLI command and smallest public example reproduce it? Remove private source, credentials and identifying fixture values.
+    validations:
+      required: true
+  - type: textarea
+    id: difference
+    attributes:
+      label: Expected and observed behavior
+      description: Include the affected step, observation or callback payload when available.
+    validations:
+      required: true

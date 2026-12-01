@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "boundary": {
+    "file": "src/components/HexColorInput.tsx",
+    "exportName": "HexColorInput",
+    "method": "configured",
+    "candidates": [
+      {
+        "file": "src/components/common/ColorInput.tsx",
+        "exportName": "ColorInput",
+        "score": 5,
+        "ambiguous": false,
+        "unresolvedExports": []
+      }
+    ]
+  },
+  "dependencies": {
+    "react": "19.2.8"
+  },
+  "files": [
+    {
+      "path": "src/components/common/ColorInput.tsx",
+      "sha256": "f536925af948fcca651f03bf80214f9b84fab55a6cd73e2bcae4f5e6ca7ef20a"
+    },
+    {
+      "path": "src/components/HexColorInput.tsx",
+      "sha256": "8bfe0901a6f3efaf3a76363fcdb78f666f3009c17b1a4b355a3cbdafba5b27f2"
+    },
+    {
+      "path": "src/hooks/useEventCallback.ts",
+      "sha256": "304e90c1bca1a56171de0e0e95759dd83c115392ba4a3c3efe0c585598b96395"
+    },
+    {
+      "path": "src/types.ts",
+      "sha256": "f0e5d80109c028af69c1c43018a4d82c78a84324590f8c928a1ff37bbe8e96b2"
+    },
+    {
+      "path": "src/utils/validate.ts",
+      "sha256": "8116d49825dfb4ff50982ebba1e4ef36b6972be615e94806482983476e2a8224"
+    }
+  ],
+  "licenses": [
+    {
+      "path": "LICENSE",
+      "sha256": "c779efe5dfb04b7b7cac35c4898725e4d22e98b86bc81c9556311d067bf97af5"
+    }
+  ],
+  "warnings": [],
+  "contract": {
+    "callbacks": [
+      "onChange"
+    ],
+    "persist": {},
+    "restore": {}
+  },
+  "sourcePackage": "actlift-react-colorful-test-host",
+  "sourceVersion": "1.0.0"
+}

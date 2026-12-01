@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "root": "[data-feature]",
+  "targeting": "position",
+  "actions": [
+    {
+      "type": "drag",
+      "selector": "li:nth-child(1)",
+      "to": "li:nth-child(2)"
+    },
+    {
+      "type": "click",
+      "selector": ".undo"
+    },
+    {
+      "type": "click",
+      "selector": "li:first-child .move"
+    },
+    {
+      "type": "reload"
+    }
+  ],
+  "evidence": {
+    "src/QueueBoard.tsx": 48,
+    "src/MoveButton.tsx": 10
+  }
+}

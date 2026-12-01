@@ -1,0 +1,27 @@
+{
+  "provider": "codex-cli",
+  "intent": "Extract the complete queue with reorder, undo and delivery of the reordered IDs to its owner.",
+  "boundary": {
+    "file": "src/QueueBoard.tsx",
+    "exportName": "default",
+    "method": "model",
+    "model": "codex-cli",
+    "reason": "QueueBoard is the component boundary that best encompasses the full queue, reordering, undo, and passing the reordered IDs back to its owner.",
+    "candidates": [
+      {
+        "file": "src/QueueBoard.tsx",
+        "exportName": "default",
+        "score": 48,
+        "ambiguous": false,
+        "unresolvedExports": []
+      },
+      {
+        "file": "src/MoveButton.tsx",
+        "exportName": "default",
+        "score": 10,
+        "ambiguous": false,
+        "unresolvedExports": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "format": 1,
+  "passed": false,
+  "isolatedBuild": true,
+  "donorStoppedDuringCapsule": true,
+  "independentInputs": 2,
+  "distinctDonorOutcomes": 2,
+  "sourceDrift": [],
+  "warnings": [],
+  "cases": [
+    {
+      "name": "rgb",
+      "passed": false,
+      "differences": [
+        {
+          "field": "events",
+          "expected": [
+            {
+              "name": "onChange",
+              "args": [
+                "#a1b2c3"
+              ]
+            }
+          ],
+          "actual": []
+        },
+        {
+          "field": "step.1.events",
+          "expected": [
+            {
+              "name": "onChange",
+              "args": [
+                "#a1b2c3"
+              ]
+            }
+          ],
+          "actual": []
+        }
+      ],
+      "donor": {
+        "before": {
+          "display": "112233"
+        },
+        "after": {
+          "display": "a1b2c3"
+        },
+        "beforeEvents": [],
+        "events": [
+          {
+            "name": "onChange",
+            "args": [
+              "#a1b2c3"
+            ]
+          }
+        ],
+        "beforeStorage": {},
+        "storage": {},
+        "steps": [
+          {
+            "step": 1,
+            "type": "fill",
+            "state": {
+              "display": "a1b2c3"
+            },
+            "events": [
+              {
+                "name": "onChange",
+                "args": [
+                  "#a1b2c3"
+                ]
+              }
+            ],
+            "storage": {}
+          }
+        ]
+      },
+      "capsule": {
+        "before": {
+          "display": "112233"
+        },
+        "after": {
+          "display": "a1b2c3"
+        },
+        "beforeEvents": [],
+        "events": [],
+        "beforeStorage": {},
+        "storage": {},
+        "steps": [
+          {
+            "step": 1,
+            "type": "fill",
+            "state": {
+              "display": "a1b2c3"
+            },
+            "events": [],
+            "storage": {}
+          }
+        ]
+      }
+    },
+    {
+      "name": "rgba",
+      "passed": false,
+      "differences": [
+        {
+          "field": "events",
+          "expected": [
+            {
+              "name": "onChange",
+              "args": [
+                "#a1b2c3d4"
+              ]
+            }
+          ],
+          "actual": []
+        },
+        {
+          "field": "step.1.events",
+          "expected": [
+            {
+              "name": "onChange",
+              "args": [
+                "#a1b2c3d4"
+              ]
+            }
+          ],
+          "actual": []
+        }
+      ],
+      "donor": {
+        "before": {
+          "display": "#12345678"
+        },
+        "after": {
+          "display": "#a1b2c3d4"
+        },
+        "beforeEvents": [],
+        "events": [
+          {
+            "name": "onChange",
+            "args": [
+              "#a1b2c3d4"
+            ]
+          }
+        ],
+        "beforeStorage": {},
+        "storage": {},
+        "steps": [
+          {
+            "step": 1,
+            "type": "fill",
+            "state": {
+              "display": "#a1b2c3d4"
+            },
+            "events": [
+              {
+                "name": "onChange",
+                "args": [
+                  "#a1b2c3d4"
+                ]
+              }
+            ],
+            "storage": {}
+          }
+        ]
+      },
+      "capsule": {
+        "before": {
+          "display": "#12345678"
+        },
+        "after": {
+          "display": "#a1b2c3d4"
+        },
+        "beforeEvents": [],
+        "events": [],
+        "beforeStorage": {},
+        "storage": {},
+        "steps": [
+          {
+            "step": 1,
+            "type": "fill",
+            "state": {
+              "display": "#a1b2c3d4"
+            },
+            "events": [],
+            "storage": {}
+          }
+        ]
+      }
+    }
+  ]
+}
