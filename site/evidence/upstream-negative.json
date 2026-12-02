@@ -1,6 +1,7 @@
 {
   "format": 1,
   "passed": false,
+  "scope": "observed-behavior-contracts",
   "isolatedBuild": true,
   "donorStoppedDuringCapsule": true,
   "independentInputs": 2,

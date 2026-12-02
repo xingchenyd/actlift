@@ -1,0 +1,410 @@
+{
+  "recordedUtc": "2026-12-02T00:30:29.684Z",
+  "reproduce": "npm ci && npx playwright-core install chromium && node scripts/record-demo.mjs",
+  "requires": [
+    "Node.js 22.12+",
+    "npm",
+    "Playwright Chromium with its video encoder",
+    "ffmpeg with libx264",
+    "ffprobe",
+    "Chinese-capable system font for bilingual labels"
+  ],
+  "capture": "Native Playwright context video of a local observation page embedding two independently running applications. Chromium input was driven programmatically. The panes are real iframes; the observation labels use values read after each browser action.",
+  "presentation": "The observer fits the queue into each frame, hides the source-only host banner and highlights actual input targets. The retained Undo row uses the callbacks captured immediately after Undo, including after both embedded pages reload. MP4 trims startup only; GIF is sampled from that MP4. The poster is a browser screenshot immediately after reload.",
+  "toolVersions": {
+    "node": "v22.17.0",
+    "chromium": "156.0.8078.4",
+    "ffmpeg": "ffmpeg version 8.1.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  "source": "examples/queue",
+  "trace": "site/evidence/manual-trace.json",
+  "traceSha256": "4741ec3efbbfb3ca1a117173217b824762bc8852c3b813f803b13c166f38a177",
+  "boundary": "src/QueueBoard.tsx#default",
+  "filesBeforeMutation": [
+    {
+      "path": "src/MoveButton.tsx",
+      "sha256": "c820f4315b5a90887e2c99af2a34f36c4c22519c1c916a6db21af97553f21891"
+    },
+    {
+      "path": "src/order.ts",
+      "sha256": "2747b1bc04ca357ab455324ab6935a930ee5bab64931e823171a6248386b7913"
+    },
+    {
+      "path": "src/queue.css",
+      "sha256": "7490534ef1bfec2ec2736b79974a0485912694e15ddc389bb81e06594577ead8"
+    },
+    {
+      "path": "src/QueueBoard.tsx",
+      "sha256": "fc0244f2a8e675a8fe52517268871d1342cb07f24769c9aa821f8bc014904f83"
+    }
+  ],
+  "controlledFault": {
+    "file": "src/QueueBoard.tsx",
+    "from": "onOrder(previous);",
+    "to": "onOrder([]);",
+    "sourceSha256": "fc0244f2a8e675a8fe52517268871d1342cb07f24769c9aa821f8bc014904f83",
+    "modifiedCopySha256": "694b951080f45972c1c2edd9d0068f37e5e5132d075fbf0acf57e6522b16fe98"
+  },
+  "inputSequence": [
+    "Native HTML drag from the first item to the second",
+    "Click Undo",
+    "Click the first row Move button",
+    "Reload both application frames"
+  ],
+  "captureCase": "editorial",
+  "liveObservations": [
+    {
+      "name": "ready",
+      "seconds": 0.006,
+      "donor": {
+        "titles": [
+          "Layout",
+          "Copy",
+          "Proof"
+        ],
+        "callbacks": [],
+        "stored": null,
+        "inputs": []
+      },
+      "capsule": {
+        "titles": [
+          "Layout",
+          "Copy",
+          "Proof"
+        ],
+        "callbacks": [],
+        "stored": null,
+        "inputs": []
+      }
+    },
+    {
+      "name": "drag",
+      "seconds": 2.758,
+      "donor": {
+        "titles": [
+          "Copy",
+          "Layout",
+          "Proof"
+        ],
+        "callbacks": [
+          {
+            "name": "onOrder",
+            "args": [
+              [
+                "b",
+                "a",
+                "c"
+              ]
+            ]
+          }
+        ],
+        "stored": [
+          "b",
+          "a",
+          "c"
+        ],
+        "inputs": [
+          "dragstart",
+          "drop"
+        ]
+      },
+      "capsule": {
+        "titles": [
+          "Copy",
+          "Layout",
+          "Proof"
+        ],
+        "callbacks": [
+          {
+            "name": "onOrder",
+            "args": [
+              [
+                "b",
+                "a",
+                "c"
+              ]
+            ]
+          }
+        ],
+        "stored": [
+          "b",
+          "a",
+          "c"
+        ],
+        "inputs": [
+          "dragstart",
+          "drop"
+        ]
+      }
+    },
+    {
+      "name": "undo",
+      "seconds": 5.8,
+      "donor": {
+        "titles": [
+          "Layout",
+          "Copy",
+          "Proof"
+        ],
+        "callbacks": [
+          {
+            "name": "onOrder",
+            "args": [
+              [
+                "b",
+                "a",
+                "c"
+              ]
+            ]
+          },
+          {
+            "name": "onOrder",
+            "args": [
+              [
+                "a",
+                "b",
+                "c"
+              ]
+            ]
+          }
+        ],
+        "stored": [
+          "a",
+          "b",
+          "c"
+        ],
+        "inputs": [
+          "dragstart",
+          "drop",
+          "click"
+        ]
+      },
+      "capsule": {
+        "titles": [
+          "Layout",
+          "Copy",
+          "Proof"
+        ],
+        "callbacks": [
+          {
+            "name": "onOrder",
+            "args": [
+              [
+                "b",
+                "a",
+                "c"
+              ]
+            ]
+          },
+          {
+            "name": "onOrder",
+            "args": [
+              []
+            ]
+          }
+        ],
+        "stored": [],
+        "inputs": [
+          "dragstart",
+          "drop",
+          "click"
+        ]
+      }
+    },
+    {
+      "name": "move",
+      "seconds": 10.283,
+      "donor": {
+        "titles": [
+          "Copy",
+          "Layout",
+          "Proof"
+        ],
+        "callbacks": [
+          {
+            "name": "onOrder",
+            "args": [
+              [
+                "b",
+                "a",
+                "c"
+              ]
+            ]
+          },
+          {
+            "name": "onOrder",
+            "args": [
+              [
+                "a",
+                "b",
+                "c"
+              ]
+            ]
+          },
+          {
+            "name": "onOrder",
+            "args": [
+              [
+                "b",
+                "a",
+                "c"
+              ]
+            ]
+          }
+        ],
+        "stored": [
+          "b",
+          "a",
+          "c"
+        ],
+        "inputs": [
+          "dragstart",
+          "drop",
+          "click",
+          "click"
+        ]
+      },
+      "capsule": {
+        "titles": [
+          "Copy",
+          "Layout",
+          "Proof"
+        ],
+        "callbacks": [
+          {
+            "name": "onOrder",
+            "args": [
+              [
+                "b",
+                "a",
+                "c"
+              ]
+            ]
+          },
+          {
+            "name": "onOrder",
+            "args": [
+              []
+            ]
+          },
+          {
+            "name": "onOrder",
+            "args": [
+              [
+                "b",
+                "a",
+                "c"
+              ]
+            ]
+          }
+        ],
+        "stored": [
+          "b",
+          "a",
+          "c"
+        ],
+        "inputs": [
+          "dragstart",
+          "drop",
+          "click",
+          "click"
+        ]
+      }
+    },
+    {
+      "name": "reload",
+      "seconds": 12.204,
+      "donor": {
+        "titles": [
+          "Copy",
+          "Layout",
+          "Proof"
+        ],
+        "callbacks": [],
+        "stored": [
+          "b",
+          "a",
+          "c"
+        ],
+        "inputs": []
+      },
+      "capsule": {
+        "titles": [
+          "Copy",
+          "Layout",
+          "Proof"
+        ],
+        "callbacks": [],
+        "stored": [
+          "b",
+          "a",
+          "c"
+        ],
+        "inputs": []
+      }
+    }
+  ],
+  "independentVerification": {
+    "passed": false,
+    "sourceDrift": [
+      {
+        "side": "capsule",
+        "file": "src/QueueBoard.tsx"
+      }
+    ],
+    "cases": [
+      {
+        "name": "editorial",
+        "finalDomEqual": true,
+        "finalStorageEqual": true,
+        "differences": [
+          "events",
+          "step.2.events",
+          "step.2.storage",
+          "step.3.events",
+          "step.4.events"
+        ]
+      },
+      {
+        "name": "new-host",
+        "finalDomEqual": true,
+        "finalStorageEqual": true,
+        "differences": [
+          "events",
+          "step.2.events",
+          "step.2.storage",
+          "step.3.events",
+          "step.4.events"
+        ]
+      }
+    ]
+  },
+  "files": {
+    "queue-run.mp4": {
+      "sha256": "0d5ba858cf2ee17e770521b42818f544d4000f8afcb4df32fad62850cee2bdaa",
+      "bytes": 225736,
+      "width": 1080,
+      "height": 720,
+      "codec": "h264",
+      "seconds": 14.92,
+      "fullDecode": "passed"
+    },
+    "queue-run.gif": {
+      "sha256": "75200faa7949095826b76251f5ed8c0fc52fb2c9e656437792d90c112637de75",
+      "bytes": 1155507,
+      "width": 900,
+      "height": 600,
+      "codec": "gif",
+      "seconds": 14.9,
+      "fullDecode": "passed"
+    },
+    "queue-run-poster.png": {
+      "sha256": "c5d84675ce7d196c4c7b60214e1f8551a3b4d5b1955b788bc8828c311124d42c",
+      "bytes": 53565,
+      "width": 1080,
+      "height": 720,
+      "codec": "png",
+      "fullDecode": "passed"
+    }
+  }
+}

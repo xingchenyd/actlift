@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1020" />
+    <title>源码导览 · ActLift</title>
+    <meta
+      name="description"
+      content="查看 ActLift 真实导出包的依赖、代码和 SHA-256，定位队列撤销时交给宿主的数据。"
+    />
+    <link rel="icon" href="../mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="view.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <a href="../" class="brand"><img src="../mark.svg" alt="" width="30" height="30" />ActLift</a>
+      <span class="divider">/</span><span lang="en" class="breadcrumb">Source inspector</span>
+      <nav>
+        <button id="lang" type="button">EN</button><a href="https://github.com/xingchenyd/actlift">GitHub</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro">
+        <div class="intro-inner">
+          <p class="overline">REVIEW QUEUE <span>/</span> EXPORTED SOURCE</p>
+          <h1 data-en="Inside the export.">打开这份导出源码。</h1>
+          <p
+            data-en="Follow an import to its module, or jump to the line where Undo sends the previous order back to the host."
+          >
+            沿着导入关系查看模块，或直接跳到撤销时将原顺序交还宿主的那一行。
+          </p>
+        </div>
+        <div class="jump">
+          <a id="undo" href="?file=src%2FQueueBoard.tsx#undo" data-en="Find the Undo callback">定位撤销回调</a
+          ><a class="subtle" href="../#evidence" data-en="View the recorded difference">查看实测差异</a>
+        </div>
+      </section>
+      <div class="workbench">
+        <section class="graph-panel" aria-labelledby="graph-title">
+          <header class="panel-bar">
+            <h2 id="graph-title" data-en="Import graph">模块依赖图</h2>
+            <span class="lamp" aria-hidden="true"></span>
+          </header>
+          <p class="hint" data-en="Select a file to inspect its original source.">
+            点选文件，查看导出时保留的原始代码。
+          </p>
+          <div id="graph" class="graph"></div>
+          <div class="hashbox">
+            <h3 data-en="Source integrity">文件校验</h3>
+            <span id="integrity" role="status"></span><code id="digest"></code>
+            <a href="../evidence/queue-manifest.json" data-en="Open the extraction manifest"
+              >打开原始提取清单</a
+            >
+          </div>
+        </section>
+        <section class="code-panel" aria-label="Source code">
+          <header class="panel-bar">
+            <h2 id="active-file">…</h2>
+            <span id="size"></span>
+          </header>
+          <div id="code-scroll" tabindex="0"><pre id="code"></pre></div>
+          <div class="code-links">
+            <a id="raw" target="_blank" rel="noopener" data-en="Compare with the donor on GitHub"
+              >在 GitHub 对照供体源码</a
+            >
+          </div>
+        </section>
+      </div>
+      <footer>
+        <a href="../#lab" data-en="Try the exported component">操作导出的组件</a
+        ><a
+          href="https://github.com/xingchenyd/actlift/releases/download/v0.1.0/actlift-queue-0.1.0.zip"
+          data-en="Download the standalone source ZIP"
+          >下载完整源码 ZIP</a
+        >
+      </footer>
+    </main>
+  </body>
+</html>

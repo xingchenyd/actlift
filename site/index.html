@@ -1,83 +1,306 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f8f3">
-  <meta name="description" content="ActLift 将 React + Vite 项目中的交互提取为独立源码，并用真实浏览器对照验证。">
-  <title>ActLift · 可迁移的 React 交互</title>
-  <link rel="icon" href="./mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css"><script defer src="./app.js"></script>
-</head>
-<body>
-<a class="skip" href="#main" data-en="Skip to content">跳至正文</a>
-<header class="top"><div class="wrap nav">
-  <a class="brand" href="#main" aria-label="ActLift"><img width="35" height="35" src="./mark.svg" alt=""><span>ActLift</span></a>
-  <nav aria-label="Sections"><a href="#lab" data-en="Playground">实验台</a><a href="#evidence" data-en="Evidence">运行证据</a><a href="#start" data-en="Quickstart">本地运行</a></nav>
-  <div class="nav-actions"><button id="lang" type="button" lang="en" aria-label="Switch to English">EN</button><a class="repo-link" href="https://github.com/xingchenyd/actlift">GitHub</a></div>
-</div></header>
-<main id="main">
-  <section class="wrap hero" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <div class="kicker"><span class="line"></span> React + Vite <span class="sep">/</span> CLI v0.1</div>
-      <h1 id="hero-title"><span data-en="Lift a feature.">把交互</span><span class="accent" data-en="Keep its behavior.">移进新项目。</span></h1>
-      <p class="lead" data-en="Perform a feature in your browser. ActLift finds its React source, exports an editable project, and replays the same actions against fresh data.">在浏览器里操作一次，ActLift 定位对应的 React 源码，连同依赖导出为独立项目。换一组数据，再用同一串动作验证它。</p>
-      <div class="hero-links"><a class="primary" href="#lab"><i class="play" aria-hidden="true"></i><span data-en="Try the live feature">试试真实组件</span></a><a class="underlink" href="#evidence" data-en="Inspect the evidence">查看运行证据</a></div>
-    </div>
-    <figure class="hero-art" aria-labelledby="diagram-title">
-      <div class="art-legend"><span class="reticle" aria-hidden="true"></span><span id="diagram-title" data-en="Inside the queue export">队列组件的导出结构</span></div>
-      <div class="art-grid" aria-hidden="true"></div>
-      <div class="stack" aria-hidden="true">
-        <div class="slab slab-back"><span>queue.css</span><i></i><i></i></div>
-        <div class="slab slab-mid"><span>order.ts</span><i></i><i></i></div>
-        <div class="slab slab-front"><div class="slab-head"><b>Review queue</b><span>TSX</span></div><div class="art-row"><i></i>Layout</div><div class="art-row"><i></i>Copy</div><div class="art-row"><i></i>Proof</div><div class="art-source">QueueBoard.tsx</div></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#09101e" />
+    <meta name="description" content="录制 React 交互，导出原始源码，在新宿主逐步核对真实行为。" />
+    <title>ActLift — 可重放的 React 交互</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="ActLift · 带走源码，重演交互" />
+    <meta
+      property="og:description"
+      content="两边撤销后画面相同，宿主却收到不同的值。播放真实轨迹，检查差异发生在哪一步。"
+    />
+    <meta property="og:url" content="https://xingchenyd.github.io/actlift/" />
+    <meta property="og:image" content="https://xingchenyd.github.io/actlift/media/social-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="ActLift 的网页截屏。撤销时，供体回传原排序，故障副本回传空数组。"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./app.js"></script>
+    <script defer src="./trace.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main" data-en="Skip to content">跳至正文</a>
+    <header class="navline">
+      <div class="wrap nav">
+        <a class="brand" href="#main"><img src="./mark.svg" width="33" height="33" alt="" />ActLift</a>
+        <nav aria-label="Sections">
+          <a href="#lab" data-en="Playground">实验台</a><a href="#film" data-en="Recording">运行实录</a
+          ><a href="#evidence" data-en="Evidence">证据库</a><a href="./source/" data-en="Source">导出源码</a>
+        </nav>
+        <div class="nav-end">
+          <details class="mobile-nav">
+            <summary data-en="Menu">导航</summary>
+            <div>
+              <a href="#lab" data-en="Playground">实验台</a><a href="#film" data-en="Recording">运行实录</a
+              ><a href="#evidence" data-en="Evidence">运行证据</a
+              ><a href="./source/" data-en="Source">导出源码</a>
+            </div>
+          </details>
+          <button id="lang" type="button" lang="en" aria-label="Switch to English">EN</button
+          ><a class="nav-git" href="https://github.com/xingchenyd/actlift">GitHub</a>
+        </div>
       </div>
-      <div class="art-bar"><span>src/QueueBoard.tsx</span><span class="plate-count" data-en="4 source files">4 份源码文件</span></div>
-    </figure>
-  </section>
-  <section class="section lab" id="lab"><div class="wrap">
-    <div class="section-head"><div><div class="kicker"><span class="line"></span> Playground</div><h2 data-en="A real feature, on a new host.">亲手试试导出的组件。</h2></div>
-      <p data-en="This panel runs the actual exported queue. Reorder a card, undo, or refresh to see what the host receives and restores.">下面运行的是实际导出的队列组件。移动卡片、撤销，或刷新组件，观察宿主收到和恢复的内容。</p></div>
-    <div class="workbench">
-      <div class="workbar"><span class="filemark"><i></i> QueueBoard.tsx</span><div class="seg" id="datasets" aria-label="Dataset"><button type="button" data-case="editorial" aria-pressed="true" data-en="Editorial">编辑队列</button><button type="button" data-case="new-host" aria-pressed="false" data-en="New host">新宿主</button></div></div>
-      <div class="lab-grid"><div class="live-pane"><div class="mini-toolbar"><span class="mini-label"><i class="live-dot"></i><span data-en="Running export">独立组件运行中</span></span><a id="open-demo" href="./demo/?case=editorial" target="_blank" rel="noopener" data-en="Open separately">单独打开</a></div>
-        <iframe id="demo" title="Live exported React review queue" src="./demo/?case=editorial"></iframe>
-        <div class="demo-controls"><button type="button" id="refresh" data-en="Reload feature">刷新组件</button><button type="button" id="reset" data-en="Reset sample">重置样本</button><span data-en="Each sample keeps its own order.">两组样本各自保存排序。</span></div></div>
-        <aside class="monitor"><div class="mini-label"><i class="live-dot"></i><span data-en="Host monitor">宿主观察器</span></div>
-          <h3 data-en="Current order">当前顺序</h3><div id="live-order" class="live-order"></div>
-          <h3 data-en="Latest callback">最近一次回调</h3><pre id="live-event" class="console-value">—</pre>
-          <h3>localStorage <span> / review-order</span></h3><pre id="live-store" class="console-value">—</pre>
-        </aside>
-      </div>
-    </div>
-  </div></section>
-  <section class="section evidence" id="evidence"><div class="wrap">
-    <div class="section-head"><div><div class="kicker"><span class="line"></span> Evidence</div><h2 data-en="Compare the actual replay.">逐步对照，差异在哪里？</h2></div>
-      <p data-en="Explore the saved browser runs. In the altered queue, Undo sends an empty order. The next move restores the final layout, but the callback history retains the error.">浏览已保存的真实运行报告。队列反例让撤销回传空数组；下一次移动会恢复最终画面，回调记录仍能找出差异。</p></div>
-    <div class="report-panel">
-      <div class="report-filters"><label><span data-en="Feature">案例</span><select id="feature"><option value="queue" data-en="Review queue">审核队列</option><option value="upstream">react-colorful</option></select></label>
-        <label><span data-en="Run">运行</span><select id="mode"><option value="negative" data-en="Altered export">注入错误</option><option value="pass" data-en="Original export">原始导出</option></select></label>
-        <label><span data-en="Input">输入</span><select id="variant"></select></label>
-        <a id="raw" class="raw" href="./evidence/queue-negative.json" target="_blank" rel="noopener" data-en="Open report JSON">打开原始 JSON</a></div>
-      <div class="steps" id="steps" aria-label="Replay steps"></div>
-      <div class="comparison" id="comparison" aria-live="polite"><p class="empty" data-en="Loading recorded results…">正在读取运行报告…</p></div>
-    </div>
-    <div class="evidence-note"><a href="./evidence/queue-trace.json" data-en="Recorded queue actions">队列动作轨迹</a><a href="./evidence/manual-report.json" data-en="Manual recording replay">手动录制回放报告</a><a href="https://github.com/xingchenyd/actlift/tree/main/examples/upstream" data-en="Upstream fixture source">外部案例源码</a></div>
-  </div></section>
-  <section class="section source"><div class="wrap source-grid">
-    <div><div class="kicker"><span class="line"></span> Source boundary</div><h2 data-en="Where the feature begins.">哪一层才是这段交互？</h2>
-      <p data-en="Both the queue and its move button register in the trace. For “reorder, undo, and send the new order to the host”, the optional AI adviser chose QueueBoard. Inspect its candidates and reasoning beside the exported file manifest.">移动卡片时，队列和移动按钮都会留下来源记录。面对“排序、撤销、把结果交给宿主”的意图，可选 AI 助手选择了队列层。你可以核对它考虑过的候选，以及最终导出的文件。</p>
-      <div class="source-links"><a class="underlink" href="./evidence/advisor.json" data-en="AI decision record">AI 选择记录</a><a class="underlink" href="./evidence/queue-manifest.json" data-en="Export manifest">源码清单</a></div></div>
-    <div class="file-tree"><div class="tree-title"><span>source/src/</span><span>4 files</span></div><ul><li><code>QueueBoard.tsx</code><span data-en="Component boundary">组件入口</span></li><li><code>MoveButton.tsx</code><span data-en="Child component">子组件</span></li><li><code>order.ts</code><span data-en="Reorder logic">顺序变换</span></li><li><code>queue.css</code><span data-en="Component styles">组件样式</span></li></ul></div>
-  </div></section>
-  <section class="section start" id="start"><div class="wrap start-grid">
-    <div><div class="kicker"><span class="line"></span> Quickstart</div><h2 data-en="Run it locally.">在本地复现。</h2><p data-en="Use Node.js 22.12 or later. The queue example records a trace, extracts the source, installs the export, and runs positive and negative checks.">使用 Node.js 22.12 或更新版本。队列示例会录制、提取、独立安装，并运行正例和故意改坏的反例。</p><a class="light-link" href="https://github.com/xingchenyd/actlift" data-en="Read the repository guide">阅读仓库指南</a></div>
-    <div class="terminal"><div class="term-bar"><span>Terminal</span><button id="copy" type="button" data-en="Copy commands">复制命令</button></div>
-      <pre id="commands">git clone https://github.com/xingchenyd/actlift.git
+    </header>
+    <main id="main">
+      <section class="hero">
+        <div class="hero-grid"></div>
+        <div class="wrap hero-layout">
+          <div class="hero-text">
+            <div class="product-line">
+              <i class="brand-tick" aria-hidden="true"></i>React + Vite <span> / </span> CLI v0.1
+            </div>
+            <h1>
+              <span data-en="Lift the code.">带走源码。</span
+              ><span class="chromatic" data-en="Replay the behavior.">重演交互。</span>
+            </h1>
+            <p
+              class="lead"
+              data-en="Perform an interaction in your React app. ActLift traces it to the source, exports an editable project, and checks how it behaves with another host’s data."
+            >
+              在 React 应用里做一次操作。ActLift 沿着交互找到源码，导出可编辑的独立项目，再换一组数据验证它。
+            </p>
+            <div class="hero-actions">
+              <a class="primary" href="#lab"
+                ><i class="play" aria-hidden="true"></i
+                ><span data-en="Try the live export">操作真实组件</span></a
+              ><a class="quiet-link" href="#start" data-en="Run locally">本地复现</a>
+            </div>
+            <div class="hero-note">
+              <i aria-hidden="true"></i>
+              <p
+                data-en="In the altered queue, Undo restores the same cards in both apps. Inspect the callback each host receives."
+              >
+                在右侧的队列反例里，撤销后两边卡片完全相同。点开这一步，看两个宿主分别收到了什么。
+              </p>
+            </div>
+          </div>
+          <div id="trace" class="trace-console" tabindex="0" aria-label="Interactive recorded queue trace">
+            <div class="trace-head">
+              <div><span class="lens" aria-hidden="true"></span><b>Trace Studio</b></div>
+              <a href="./evidence/queue-negative.json" class="file-ref">queue-negative.json</a>
+            </div>
+            <div class="plot-stage">
+              <div class="plot-meta">
+                <span class="signal-led"></span><span data-en="Recorded browser trace">浏览器运行轨迹</span>
+              </div>
+              <svg id="trajectory" viewBox="0 0 640 208" preserveAspectRatio="none" aria-hidden="true"></svg
+              ><span class="plot-sem" data-en="Schematic · split = unequal callback histories"
+                >定性示意 · 分叉表示累计回调不同</span
+              >
+            </div>
+            <div class="transport">
+              <button id="trace-play" type="button" disabled aria-label="播放轨迹">
+                <i class="play"></i>
+              </button>
+              <div id="trace-steps" aria-label="Replay step"></div>
+            </div>
+            <div id="trace-reading" class="trace-reading" aria-live="polite">
+              <span data-en="Loading report…">正在读取报告…</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="lab" class="lab light-section">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow"><span class="section-mark"></span> Playground</div>
+              <h2 data-en="Put the export to work.">接管这个组件。</h2>
+            </div>
+            <p
+              data-en="This is the actual exported review queue. Move a card or undo an edit. The monitor reads the callback and storage from the running host."
+            >
+              这里运行的是实际导出的审核队列。拖动卡片或撤销一次移动，旁边的观察器会显示新宿主收到的回调和存储值。
+            </p>
+          </div>
+          <div class="bench">
+            <div class="bench-head">
+              <span class="file-name"><i></i>QueueBoard.tsx</span>
+              <div id="datasets" class="seg">
+                <button type="button" data-case="editorial" aria-pressed="true" data-en="Editorial">
+                  编辑队列</button
+                ><button type="button" data-case="new-host" aria-pressed="false" data-en="New host">
+                  新宿主
+                </button>
+              </div>
+            </div>
+            <div class="bench-grid">
+              <div class="live-pane">
+                <div class="frame-label">
+                  <span class="live-flag"><i></i><span data-en="Live component">实时组件</span></span
+                  ><a
+                    id="open-demo"
+                    href="./demo/?case=editorial"
+                    target="_blank"
+                    rel="noopener"
+                    data-en="Open separately"
+                    >单独打开</a
+                  >
+                </div>
+                <iframe title="Live exported React queue" id="demo" src="./demo/?case=editorial"></iframe>
+                <div class="actions">
+                  <button type="button" id="refresh" data-en="Reload component">刷新组件</button
+                  ><button type="button" id="reset" data-en="Reset sample">重置样本</button
+                  ><span data-en="Each dataset keeps its own order.">每组数据独立保存顺序。</span>
+                </div>
+              </div>
+              <aside class="monitor">
+                <div class="monitor-head"><i></i><span data-en="Host monitor">宿主观察器</span></div>
+                <h3 data-en="Current order">当前顺序</h3>
+                <div id="live-order"></div>
+                <h3 data-en="Latest callback">最近回调</h3>
+                <pre id="live-event">—</pre>
+                <h3>localStorage <small>/ review-order</small></h3>
+                <pre id="live-store">—</pre>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="film" class="film">
+        <div class="wrap film-layout">
+          <div class="film-copy">
+            <div class="eyebrow"><span class="section-mark"></span> Screen recording</div>
+            <h2 data-en="Watch the browser run.">看一次真实运行。</h2>
+            <p
+              data-en="Two Chromium panes run the source and the deliberately altered export. Jump to an observed checkpoint and read the callback from each host."
+            >
+              Chromium
+              并排运行源应用和故意改坏的导出物。选择下方的采集时刻，可以暂停在相应步骤，读出两个宿主收到的回调。
+            </p>
+            <div id="chapters" class="chapters" aria-label="Recording checkpoints"></div>
+            <a class="quiet-link" href="./media/queue-run.json" data-en="Capture metadata">查看录制元数据</a>
+          </div>
+          <figure class="video-wrap">
+            <video
+              id="run-video"
+              controls
+              playsinline
+              preload="metadata"
+              poster="./media/queue-run-poster.png"
+              aria-label="Recorded browser run"
+            >
+              <source src="./media/queue-run.mp4" type="video/mp4" />
+            </video>
+            <figcaption>
+              <span
+                ><i class="record-dot"></i><span data-en="Actual screen recording">真实浏览器录屏</span
+                ><small>14.92 s · 1080 × 720</small></span
+              ><a href="./media/queue-run.mp4" data-en="Open MP4">打开 MP4</a>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section id="evidence" class="evidence light-section">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow"><span class="section-mark"></span> Evidence explorer</div>
+              <h2 data-en="Inspect both executions.">逐步核对两次执行。</h2>
+            </div>
+            <p
+              data-en="Inspect the DOM, callback history and storage from the donor and the exported project. Compare clean runs with deliberate faults."
+            >
+              逐步展开源应用和导出项目的 DOM、回调历史与本地存储，查看正常实现和故意改坏的版本各自留下了什么。
+            </p>
+          </div>
+          <div class="report">
+            <div class="filters">
+              <label
+                ><span data-en="Feature">案例</span
+                ><select id="feature">
+                  <option value="queue" data-en="Review queue">审核队列</option>
+                  <option value="upstream">react-colorful</option>
+                </select></label
+              ><label
+                ><span data-en="Run">运行</span
+                ><select id="mode">
+                  <option value="negative" data-en="Fault injected">注入错误</option>
+                  <option value="pass" data-en="Clean export">正常导出</option>
+                </select></label
+              ><label
+                ><span data-en="Dataset">数据组</span
+                ><select id="variant"></select></label
+              ><a
+                id="raw"
+                href="./evidence/queue-negative.json"
+                target="_blank"
+                rel="noopener"
+                data-en="Open raw JSON"
+                >打开原始 JSON</a
+              >
+            </div>
+            <div id="steps" class="steps"></div>
+            <div id="comparison" class="comparison" aria-live="polite">
+              <p data-en="Loading report…">正在读取报告…</p>
+            </div>
+          </div>
+          <div class="run-file">
+            <a href="./evidence/last-run.json" data-en="Run timestamps and SHA-256 hashes"
+              >各报告的生成时间与 SHA-256</a
+            >
+          </div>
+          <div class="upstream">
+            <div class="swatch" aria-hidden="true"></div>
+            <div>
+              <b>react-colorful <span>5.8.2</span></b>
+              <p
+                data-en="Five extracted source files match the pinned release. Inspect the RGBA input and the exact value returned to the host."
+              >
+                五份导出源码与固定版本逐字节一致。查看 RGBA 输入在新宿主里实际回传的颜色值。
+              </p>
+            </div>
+            <button type="button" id="show-upstream" data-en="Inspect RGBA">查看 RGBA 案例</button>
+          </div>
+        </div>
+      </section>
+      <section id="start" class="start">
+        <div class="wrap start-grid">
+          <div>
+            <div class="eyebrow"><span class="section-mark"></span> Source &amp; CLI</div>
+            <h2 data-en="Take the source with you.">把源码带回本地。</h2>
+            <p
+              data-en="Inspect the four exported modules and their file hashes. Run the queue example on Node.js 22.12 or later to reproduce the extraction and both controls."
+            >
+              浏览四个导出模块及其文件哈希。使用 Node.js 22.12
+              或更新版本，可在自己的机器上复现提取、正例和反例。
+            </p>
+            <div class="source-links">
+              <a class="primary" href="./source/" data-en="Explore the extracted source">浏览导出源码</a
+              ><a class="quiet-link" href="./evidence/advisor.json" data-en="AI boundary decision"
+                >AI 边界选择记录</a
+              >
+            </div>
+          </div>
+          <div class="terminal">
+            <div class="term-line">
+              <span><b>&gt;_</b> Terminal</span
+              ><button id="copy" type="button" data-en="Copy commands">复制命令</button>
+            </div>
+            <pre id="commands">
+git clone https://github.com/xingchenyd/actlift.git
 cd actlift
 npm install
 npx playwright-core install chromium
-npm run demo</pre></div>
-  </div></section>
-</main>
-<footer><div class="wrap foot"><a class="brand" href="#main"><img src="./mark.svg" alt="" width="27" height="27"><span>ActLift</span></a><span>React · Vite · Playwright</span><a href="https://github.com/xingchenyd/actlift">GitHub</a></div></footer>
-</body></html>
+npm run demo</pre
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap foot">
+        <a class="brand" href="#main"><img src="./mark.svg" width="25" height="25" alt="" />ActLift</a
+        ><span>React · Vite · Playwright</span><a href="https://github.com/xingchenyd/actlift">GitHub</a>
+      </div>
+    </footer>
+  </body>
+</html>

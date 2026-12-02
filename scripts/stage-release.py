@@ -1,8 +1,10 @@
 """Stage a verified queue capsule and public reports. Run tests before invoking."""
 import argparse
+import datetime
 import hashlib
 import json
 import shutil
+import subprocess
 import zipfile
 from pathlib import Path
 
@@ -16,6 +18,7 @@ def read(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("queue_run", type=Path, help="Output directory printed by npm run demo")
+    parser.add_argument("--site-only", action="store_true", help="Refresh public evidence and demo, leaving release archives untouched")
     args = parser.parse_args()
     queue = args.queue_run.resolve()
     capsule = queue / "capsule"
@@ -23,6 +26,7 @@ def main():
     site = ROOT / "site"
     evidence = site / "evidence"
     evidence.mkdir(parents=True, exist_ok=True)
+    runs = []
     for slug, good, bad in (
         ("queue", queue / "verified.json", queue / "negative.json"),
         ("upstream", upstream / "report.json", upstream / "disconnected-callback.json"),
@@ -33,6 +37,13 @@ def main():
                     or any(c["passed"] is not expected or not c["donor"]["steps"] for c in result["cases"])):
                 raise ValueError(f"Unexpected acceptance evidence in {source}")
             shutil.copyfile(source, evidence / f"{slug}-{suffix}.json")
+            runs.append({
+                "report": f"{slug}-{suffix}.json",
+                "outcome": "matched" if expected else "mismatch-detected",
+                "variants": [case["name"] for case in result["cases"]],
+                "file_written_utc": datetime.datetime.fromtimestamp(source.stat().st_mtime, datetime.timezone.utc).isoformat(timespec="seconds"),
+                "sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+            })
     manifest = read(capsule / "actlift.manifest.json")
     for item in manifest["files"] + manifest["licenses"]:
         digest = hashlib.sha256((capsule / "source" / item["path"]).read_bytes()).hexdigest()
@@ -58,6 +69,12 @@ def main():
     for pkg in ("react", "react-dom", "scheduler"):
         shutil.copyfile(capsule / "node_modules" / pkg / "LICENSE", license_dir / f"{pkg}.txt")
     shutil.copyfile(ROOT / "LICENSE", license_dir / "queue.txt")
+    subprocess.run(["node", str(ROOT / "scripts" / "build-source-view.mjs"), str(capsule)], cwd=ROOT, check=True)
+    run_index = {"runs": runs, "basis": "Local Chromium verification output from npm run demo and npm run upstream. Each case compares donor and standalone export."}
+    (evidence / "last-run.json").write_text(json.dumps(run_index, indent=2) + "\n", encoding="utf-8")
+    if args.site_only:
+        print(evidence / "last-run.json")
+        return
     release = ROOT / "artifacts" / "release"
     release.mkdir(exist_ok=True)
     version = read(ROOT / "package.json")["version"]

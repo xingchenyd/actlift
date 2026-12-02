@@ -1,0 +1,180 @@
+{
+  "execution": "ActLift package.json bin.actlift via node; deterministic README --actions form",
+  "languageComparison": "English and Chinese code-fence bodies are byte-identical, including their line endings",
+  "snippetSha256": {
+    "src/actlift-entry.tsx": "2e676336b68c327e6c28f35635b3ad2b026e6d3aaa186bca240866263290442f",
+    "actlift.json": "905ba2e512e627b141bc552eaf688d8463132a221b8a9aaee22e87c54c0d30b4",
+    "actions.json": "c68dad03309119d203869da045b7a1a94aa98141a7921975d9538acae078ccd2"
+  },
+  "report": {
+    "format": 1,
+    "passed": true,
+    "scope": "observed-behavior-contracts",
+    "isolatedBuild": true,
+    "donorStoppedDuringCapsule": true,
+    "independentInputs": 2,
+    "distinctDonorOutcomes": 2,
+    "sourceDrift": [],
+    "warnings": [],
+    "cases": [
+      {
+        "name": "rgb",
+        "passed": true,
+        "differences": [],
+        "donor": {
+          "before": {
+            "display": "112233"
+          },
+          "after": {
+            "display": "a1b2c3"
+          },
+          "beforeEvents": [],
+          "events": [
+            {
+              "name": "onChange",
+              "args": [
+                "#a1b2c3"
+              ]
+            }
+          ],
+          "beforeStorage": {},
+          "storage": {},
+          "steps": [
+            {
+              "step": 1,
+              "type": "fill",
+              "state": {
+                "display": "a1b2c3"
+              },
+              "events": [
+                {
+                  "name": "onChange",
+                  "args": [
+                    "#a1b2c3"
+                  ]
+                }
+              ],
+              "storage": {}
+            }
+          ]
+        },
+        "capsule": {
+          "before": {
+            "display": "112233"
+          },
+          "after": {
+            "display": "a1b2c3"
+          },
+          "beforeEvents": [],
+          "events": [
+            {
+              "name": "onChange",
+              "args": [
+                "#a1b2c3"
+              ]
+            }
+          ],
+          "beforeStorage": {},
+          "storage": {},
+          "steps": [
+            {
+              "step": 1,
+              "type": "fill",
+              "state": {
+                "display": "a1b2c3"
+              },
+              "events": [
+                {
+                  "name": "onChange",
+                  "args": [
+                    "#a1b2c3"
+                  ]
+                }
+              ],
+              "storage": {}
+            }
+          ]
+        }
+      },
+      {
+        "name": "rgba",
+        "passed": true,
+        "differences": [],
+        "donor": {
+          "before": {
+            "display": "#12345678"
+          },
+          "after": {
+            "display": "#a1b2c3d4"
+          },
+          "beforeEvents": [],
+          "events": [
+            {
+              "name": "onChange",
+              "args": [
+                "#a1b2c3d4"
+              ]
+            }
+          ],
+          "beforeStorage": {},
+          "storage": {},
+          "steps": [
+            {
+              "step": 1,
+              "type": "fill",
+              "state": {
+                "display": "#a1b2c3d4"
+              },
+              "events": [
+                {
+                  "name": "onChange",
+                  "args": [
+                    "#a1b2c3d4"
+                  ]
+                }
+              ],
+              "storage": {}
+            }
+          ]
+        },
+        "capsule": {
+          "before": {
+            "display": "#12345678"
+          },
+          "after": {
+            "display": "#a1b2c3d4"
+          },
+          "beforeEvents": [],
+          "events": [
+            {
+              "name": "onChange",
+              "args": [
+                "#a1b2c3d4"
+              ]
+            }
+          ],
+          "beforeStorage": {},
+          "storage": {},
+          "steps": [
+            {
+              "step": 1,
+              "type": "fill",
+              "state": {
+                "display": "#a1b2c3d4"
+              },
+              "events": [
+                {
+                  "name": "onChange",
+                  "args": [
+                    "#a1b2c3d4"
+                  ]
+                }
+              ],
+              "storage": {}
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "entry": "src/QueueBoard.tsx",
+  "callbacks": [
+    "onOrder"
+  ],
+  "persist": {
+    "onOrder": "review-order"
+  },
+  "modules": [
+    {
+      "file": "src/MoveButton.tsx",
+      "sha256": "c820f4315b5a90887e2c99af2a34f36c4c22519c1c916a6db21af97553f21891",
+      "imports": [],
+      "source": "import React from 'react';\n\nexport default function MoveButton({ title, disabled, onMove }: {title: string; disabled: boolean; onMove: () => void}) {\n  return <button className=\"move\" disabled={disabled} aria-label={'Move down: ' + title} onClick={onMove}>↓</button>;\n}\n"
+    },
+    {
+      "file": "src/order.ts",
+      "sha256": "2747b1bc04ca357ab455324ab6935a930ee5bab64931e823171a6248386b7913",
+      "imports": [],
+      "source": "export function moveTo(ids: string[], from: string, to: string): string[] {\n  const start = ids.indexOf(from);\n  const end = ids.indexOf(to);\n  if (start < 0 || end < 0 || start === end) return ids;\n  const next = [...ids];\n  next.splice(start, 1);\n  next.splice(end, 0, from);\n  return next;\n}\n"
+    },
+    {
+      "file": "src/queue.css",
+      "sha256": "7490534ef1bfec2ec2736b79974a0485912694e15ddc389bb81e06594577ead8",
+      "imports": [],
+      "source": ".queue-board { font: 16px/1.5 system-ui, sans-serif; max-width: 34rem; margin: 8vh auto; padding: 1.75rem; color: #16232d; background: #f5f6f2; border: 1px solid #c7d2cb; border-radius: 12px; }\n.queue-board header, .queue-board li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }\n.queue-board h1 { margin: 0; font-size: 1.6rem; }\n.queue-board ol { margin: 1.5rem 0 0; padding: 0; list-style: none; }\n.queue-board li { border-top: 1px solid #c7d2cb; padding: .7rem .2rem; cursor: grab; }\n.queue-board button { border: 1px solid #9fb4ac; border-radius: 5px; background: white; color: #164537; padding: .25rem .7rem; font: inherit; }\n.queue-board button:disabled { opacity: .48; }\n"
+    },
+    {
+      "file": "src/QueueBoard.tsx",
+      "sha256": "fc0244f2a8e675a8fe52517268871d1342cb07f24769c9aa821f8bc014904f83",
+      "imports": [
+        "src/order.ts",
+        "src/MoveButton.tsx",
+        "src/queue.css"
+      ],
+      "source": "import React, { useState } from 'react';\nimport { moveTo } from './order';\nimport MoveButton from './MoveButton';\nimport './queue.css';\n\ntype Card = { id: string; title: string };\ntype Props = { cards: Card[]; initialOrder?: string[]; onOrder: (ids: string[]) => void };\n\nexport default function QueueBoard({ cards, initialOrder, onOrder }: Props) {\n  const [order, setOrder] = useState(() => initialOrder || cards.map(card => card.id));\n  const [history, setHistory] = useState<string[][]>([]);\n  const byId = new Map(cards.map(card => [card.id, card]));\n\n  function move(from: string, to: string) {\n    const next = moveTo(order, from, to);\n    if (next === order) return;\n    setHistory([...history, order]);\n    setOrder(next);\n    onOrder(next);\n  }\n  function undo() {\n    const previous = history.at(-1);\n    if (!previous) return;\n    setOrder(previous);\n    setHistory(history.slice(0, -1));\n    onOrder(previous);\n  }\n  return <section data-feature className=\"queue-board\">\n    <header><h1>Review queue</h1><button className=\"undo\" onClick={undo} disabled={!history.length}>Undo</button></header>\n    <ol>{order.map((id, index) => <li key={id} draggable\n      onDragStart={e => e.dataTransfer.setData('text/plain', id)}\n      onDragOver={e => e.preventDefault()}\n      onDrop={e => { e.preventDefault(); move(e.dataTransfer.getData('text/plain'), id); }}>\n      <span className=\"card-title\">{byId.get(id)?.title || id}</span>\n      <MoveButton title={byId.get(id)?.title || id} disabled={index === order.length - 1}\n        onMove={() => move(id, order[index+1])} />\n    </li>)}</ol>\n  </section>;\n}\n"
+    }
+  ]
+}

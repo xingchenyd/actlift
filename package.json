@@ -7,7 +7,7 @@
   "homepage": "https://xingchenyd.github.io/actlift/",
   "bugs": { "url":"https://github.com/xingchenyd/actlift/issues" },
   "keywords":["react","typescript","program-slicing","playwright","feature-extraction"],
-  "files":["src/","examples/queue/src/","examples/queue/*.json","examples/queue/LICENSE","examples/queue/NOTICE","examples/upstream/","tests/","scripts/","docs/","site/evidence/","README.zh-CN.md","CONTRIBUTING.md","LICENSE"],
+  "files":["src/","examples/queue/src/","examples/queue/*.json","examples/queue/LICENSE","examples/queue/NOTICE","examples/upstream/","tests/","scripts/","docs/","site/evidence/","site/mark.svg","site/media/queue-run.gif","site/media/queue-run.json","README.zh-CN.md","CONTRIBUTING.md","LICENSE"],
   "type": "module",
   "bin": { "actlift": "src/cli.mjs" },
   "engines": { "node": ">=22.12.0" },

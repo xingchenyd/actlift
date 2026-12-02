@@ -1,0 +1,45 @@
+{
+  "runs": [
+    {
+      "report": "queue-pass.json",
+      "outcome": "matched",
+      "variants": [
+        "editorial",
+        "new-host"
+      ],
+      "file_written_utc": "2026-12-02T00:26:37+00:00",
+      "sha256": "709ad1237690143b7faf759d663ba5bab3d9921d3a5f8e69c793953c86f3ace9"
+    },
+    {
+      "report": "queue-negative.json",
+      "outcome": "mismatch-detected",
+      "variants": [
+        "editorial",
+        "new-host"
+      ],
+      "file_written_utc": "2026-12-02T00:26:29+00:00",
+      "sha256": "c0cee39bafb83d9e5f034fccbea7ca7726a0e63b7e1e121a7b81abf98daefd5c"
+    },
+    {
+      "report": "upstream-pass.json",
+      "outcome": "matched",
+      "variants": [
+        "rgb",
+        "rgba"
+      ],
+      "file_written_utc": "2026-12-02T00:26:22+00:00",
+      "sha256": "cae54d89d29980e745c0d0995ecae700b33dbf3e956fe27f15d9d71b3fa7584f"
+    },
+    {
+      "report": "upstream-negative.json",
+      "outcome": "mismatch-detected",
+      "variants": [
+        "rgb",
+        "rgba"
+      ],
+      "file_written_utc": "2026-12-02T00:26:26+00:00",
+      "sha256": "1d249aab2854b93bfa94b3873400126879d006a1c0ef8c50fcb3a2e29820e41e"
+    }
+  ],
+  "basis": "Local Chromium verification output from npm run demo and npm run upstream. Each case compares donor and standalone export."
+}
